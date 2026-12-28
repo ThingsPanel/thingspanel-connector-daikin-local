@@ -1,0 +1,13 @@
+=== RUN   TestLocalHVAC
+--- PASS: TestLocalHVAC (0.11s)
+=== RUN   TestBadInput
+--- PASS: TestBadInput (0.00s)
+PASS
+ok  	github.com/ThingsPanel/thingspanel-connector-daikin-local	0.122s
+09a85bb6710cd9094471164559215cc21cfcb492a34f9e33d94abd0192821533  /tmp/southenv-bin/daikin-amd64
+d589966557365c7908154f648968a3f70d24f1b1392f071020a34f79490c07e4  /tmp/southenv-bin/daikin-arm64
+SDK actual binary smoke
+{"instanceID":"demo","serviceIdentifier":"daikin-local","status":"ok"}
+
+{"schema":{"properties":{"base_url":{"description":"设备已授权的私有 IP，例如 http://192.168.1.10","title":"服务地址","type":"string"},"unit_id":{"title":"稳定空调标识（自定义，换设备必须修改）","type":"string"}},"required":["base_url","unit_id"],"title":"Daikin 局域网只读连接","type":"object","x-order":["base_url","unit_id"]}}
+
