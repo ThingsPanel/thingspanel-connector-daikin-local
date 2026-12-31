@@ -7,3 +7,7 @@ Operator sets DAIKIN_ALLOWED_IPS precisely to approved private IPs; tenant confi
 Fields power_on, operating_mode, target_temperature_c, indoor_temperature_c, outdoor_temperature_c, indoor_humidity_pct; availability varies. observed_at = acquisition time. No energy calculation or output control.
 ## Testing & publishing
 go test ./... ; go vet ./... ; build amd64/arm64. Synthetic loopback fixture is not real device. Requires actual hardware and model firmware confirmation plus isolated ThingsPanel v1.4.10, signed catalog and registry validation before production use. Candidate catalog image ID zero placeholder must be replaced by real result.
+
+## 1.0.1 安装兼容候选（尚未正式发布）
+
+仅已经原生开放旧版HTTP接口的设备，TCP80；不降级、不绕过认证或探测新机型。填 http://设备IP 和固定唯一 unit_id。 管理员设置 `DAIKIN_ALLOWED_IPS` ，只列经授权设备的IP，多设备逗号间隔，不允许管理网段或跨租户共用凭据。安装后从服务接入发现、绑定，确认设备身份及字段，断开应显示不可用而非虚构0。仅监测，不写。实际1.0.0已批准镜像在官方v121 Agent隔离实验中两架构通过： [CI 53037945151](https://github.com/ThingsPanel/thingspanel-installer/actions/runs/53037945151)，作业164230078971 / 164230078905；原Agent以65534:65534运行，准确读取零/false，未授权目标不发请求，坏帧拒绝、恢复同身份、撤销停止。不是实机或官方签名发布。新候选仅将Docker默认UID/GID对齐65534:65534、补真实安装配置声明及版本元数据，必须在新制品生成后再次核验摘要和安装。官方签名目录旧行不能移除。
